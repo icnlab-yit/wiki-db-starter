@@ -1,0 +1,72 @@
+filters:
+  and:
+    - file.ext == "md"
+    - or:
+        - type == "source"
+        - type == "concept"
+        - type == "synthesis"
+        - type == "project"
+        - type == "note"
+        - type == "moc"
+formulas:
+  days_since_added: (now() - file.ctime).days.round(0)
+properties:
+  note.type:
+    displayName: 유형
+  note.date:
+    displayName: 작성일
+  note.tags:
+    displayName: 태그
+  note.source:
+    displayName: 출처
+  note.status:
+    displayName: 상태
+  note.summary:
+    displayName: 요약
+  file.folder:
+    displayName: 폴더
+  formula.days_since_added:
+    displayName: 추가(일 전)
+views:
+  - type: table
+    name: 최근 추가 (30일)
+    filters:
+      and:
+        - (now() - file.ctime).days < 30
+    order:
+      - file.name
+      - type
+      - date
+      - tags
+      - formula.days_since_added
+    limit: 30
+  - type: table
+    name: 유형별 전체
+    groupBy:
+      property: type
+      direction: ASC
+    order:
+      - file.name
+      - date
+      - summary
+      - tags
+  - type: table
+    name: 자료 노트
+    filters:
+      and:
+        - type == "source"
+    order:
+      - file.name
+      - date
+      - source
+      - tags
+  - type: table
+    name: 진행 중인 프로젝트
+    filters:
+      and:
+        - type == "project"
+        - status == "active"
+    order:
+      - file.name
+      - date
+      - summary

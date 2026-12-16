@@ -1,0 +1,31 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3 -B _system/scripts/*)",
+      "Bash(python -B _system/scripts/*)",
+      "Bash(py -B _system/scripts/*)",
+      "Bash(python3 -B -m unittest discover -s _system/tests)",
+      "Bash(python -B -m unittest discover -s _system/tests)",
+      "Bash(py -B -m unittest discover -s _system/tests)",
+      "PowerShell(python3 -B _system/scripts/*)",
+      "PowerShell(python -B _system/scripts/*)",
+      "PowerShell(py -B _system/scripts/*)",
+      "PowerShell(python3 -B -m unittest discover -s _system/tests)",
+      "PowerShell(python -B -m unittest discover -s _system/tests)",
+      "PowerShell(py -B -m unittest discover -s _system/tests)"
+    ],
+    "deny": [
+      "Edit(/Raw/**)",
+      "Edit(/0. Inbox/Archive/**)",
+      "Bash(rm *Raw/*)",
+      "Bash(rm -r* Raw*)",
+      "Bash(rm -r* \"Raw*)",
+      "Bash(rm *Inbox/Archive/*)",
+      "PowerShell(Remove-Item *Raw*)",
+      "PowerShell(Remove-Item *Inbox/Archive*)",
+      "PowerShell(Remove-Item *Inbox\\Archive*)",
+      "PowerShell(del *Raw*)",
+      "PowerShell(rm *Raw*)"
+    ]
+  }
+}

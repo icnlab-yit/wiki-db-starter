@@ -1,0 +1,24 @@
+{
+  "config_version": 1,
+  "inbox": "0. Inbox",
+  "inbox_archive": "0. Inbox/Archive",
+  "wiki_roots": ["1. Wiki", "2. Projects"],
+  "raw_roots": ["Raw"],
+  "index_output": "_system/reports/wiki-index.md",
+  "lint_report_dir": "_system/reports/lint",
+  "source_note_types": ["source"],
+  "required_fields": ["type", "date"],
+  "orphan_exempt_types": ["moc", "index"],
+  "recent_days": 30,
+  "inbox_stale_days": 7,
+  "index_summary_chars": 120,
+  "severity": {
+    "source-missing": "P0",
+    "review-after-expired": "P1",
+    "broken-link": "P2",
+    "orphan": "P2",
+    "frontmatter-missing": "P2",
+    "inbox-stale": "P2",
+    "bad-filename": "P2"
+  }
+}

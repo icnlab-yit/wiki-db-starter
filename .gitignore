@@ -1,0 +1,14 @@
+# 운영체제·편집기
+.DS_Store
+Thumbs.db
+desktop.ini
+Icon?
+
+# Python
+__pycache__/
+*.pyc
+
+# 템플릿에서 스크립트가 만들어 내는 파일 (배포본에 넣지 않는다)
+vault-template/_system/reports/wiki-index.md
+vault-template/_system/reports/lint/*.md
+vault-template/.obsidian/workspace*.json
